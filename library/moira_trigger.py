@@ -170,6 +170,12 @@ options:
       - Mute new metrics.
     required: False
     default: False
+  mute_on_holidays:
+    description:
+      - Suppress trigger events on holidays.
+    type: bool
+    required: False
+    default: False
   disabled_days:
     description:
       - Days for trigger to be in silent mode.
@@ -585,6 +591,10 @@ def main():
             'required': False,
             'default': False,
         },
+        'mute_on_holidays': {
+            'type': 'bool',
+            'required': False,
+            'default': False},
         'disabled_days': {
             'type': 'list',
             'required': False,
@@ -638,6 +648,7 @@ def main():
         'desc': module.params['desc'],
         'tags': module.params['tags'],
         'mute_new_metrics': module.params['mute_new_metrics'],
+        'mute_on_holidays': module.params['mute_on_holidays'],
         'trigger_source': module.params['trigger_source'],
         'cluster_id': module.params['cluster_id'],
         'sched': get_schedule(
